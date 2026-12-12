@@ -338,7 +338,10 @@ class JominiParser(metaclass=ABCMeta):
         if section_name not in data:
             return []
         else:
-            return self._parse_modifier_data(data[section_name], modifier_class)
+            section = data[section_name]
+            if isinstance(section, list):  # section defined multiple times
+                return [m for s in section for m in self._parse_modifier_data(s, modifier_class)]
+            return self._parse_modifier_data(section, modifier_class)
 
     @cached_property
     def class_property_map(self) -> dict[Type[NE], str]:

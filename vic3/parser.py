@@ -377,7 +377,7 @@ class Vic3Parser(JominiParser):
             elif k == 'parent_group':
                 entity_values['parent_group'] = parsed_building_groups[v]
             elif k in ['lens', 'inheritable_construction', 'should_auto_expand', 'economy_of_scale_ai_factor', 'foreign_investment_ai_factor',
-                       'is_shown_in_outliner' ]:
+                       'is_shown_in_outliner', 'reserves_arable_land' ]:
                 pass
             else:
                 raise Exception('Unsupported key {} when parsing BuildingGroup "{}"'.format(k, name))

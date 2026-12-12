@@ -265,7 +265,7 @@ class Tree(MutableMapping):
         @TODO: it might be useful to change this
         """
         for key, value in self.dictionary.items():
-            if isinstance(value, list) and len(value) > 0 and isinstance(value[0], Tree):
+            if isinstance(value, list) and len(value) > 0 and all(isinstance(v, Tree) for v in value):
                 merged = Tree({})
                 for item in value:
                     merged.dictionary.update(item.dictionary)
